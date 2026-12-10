@@ -3,127 +3,397 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BADR GROUP - تواصل معنا</title>
+  <title>بيانات التواصل والروابط الرسمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+      --card-bg: rgba(30, 41, 59, 0.85);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #16a34a;
+      --facebook: #1877f2;
+      --facebook-dark: #1d4ed8;
+      --phone: #38bdf8;
+      --transfer: #f59e0b;
+      --btn-bg: rgba(15, 23, 42, 0.72);
+      --btn-hover: rgba(51, 65, 85, 0.9);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     }
+
     body {
-      background-color: #0b0f0c;
+      font-family: "Cairo", sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 16px;
+      align-items: flex-start;
+      padding: 32px 16px 56px;
     }
-    .card-container {
+
+    .container {
       width: 100%;
-      max-width: 420px;
-      background-color: #0f5b3a;
+      max-width: 520px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 24px;
-      padding: 28px 20px 22px;
-      color: #ffffff;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      text-align: center;
+      padding: 28px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
     }
-    .brand-title {
-      font-size: 28px;
+
+    .header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--phone);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: 1px;
       margin-bottom: 6px;
     }
+
     .subtitle {
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      opacity: 0.85;
-      margin-bottom: 14px;
-      text-transform: uppercase;
+      font-size: 13.5px;
+      color: var(--text-muted);
     }
-    .contact-heading {
-      font-size: 20px;
+
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 14px;
       font-weight: 700;
-      margin-bottom: 20px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-right: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .links-list {
+
+    .stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
+
     .link-btn {
-      background-color: #ffffff;
-      color: #111827;
-      text-decoration: none;
-      padding: 14px 18px;
-      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-weight: 700;
-      font-size: 15px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--btn-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      text-decoration: none;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
+
     .link-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      background: var(--btn-hover);
+      border-color: rgba(255, 255, 255, 0.22);
     }
-    .link-right {
+
+    .btn-main {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
     }
-    .arrow {
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
       font-size: 18px;
-      color: #0f5b3a;
+      flex-shrink: 0;
+      font-weight: 700;
     }
-    .footer {
-      margin-top: 22px;
+
+    .icon-phone {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--phone);
+    }
+
+    .icon-transfer {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--transfer);
+    }
+
+    .icon-wa {
+      background: rgba(37, 211, 102, 0.16);
+      color: var(--whatsapp);
+    }
+
+    .icon-fb {
+      background: rgba(24, 119, 242, 0.18);
+      color: #60a5fa;
+    }
+
+    .text-group {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      min-width: 0;
+    }
+
+    .label {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      font-family: "Cairo", sans-serif;
       font-size: 12px;
-      opacity: 0.85;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .copy-btn.copied {
+      background: rgba(37, 211, 102, 0.22);
+      border-color: var(--whatsapp);
+      color: #86efac;
+    }
+
+    .wa-highlight {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.18), rgba(22, 163, 74, 0.1));
+      border-color: rgba(37, 211, 102, 0.35);
+    }
+
+    .fb-highlight {
+      background: linear-gradient(135deg, rgba(24, 119, 242, 0.18), rgba(29, 78, 216, 0.1));
+      border-color: rgba(24, 119, 242, 0.35);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <main class="card-container">
-    <div class="brand-title">BADR GROUP</div>
-    <div class="subtitle">WELCOME TO OUR WORLD</div>
-    <h1 class="contact-heading">تواصل معنا</h1>
+  <main class="container">
+    <header class="header">
+      <div class="badge">القنوات المعتمدة</div>
+      <h1>بيانات التواصل والروابط الرسمية</h1>
+      <p class="subtitle">تواصل مباشر، تحويلات، جروبات واتساب، وصفحات فيسبوك</p>
+    </header>
 
-    <div class="links-list">
-      <a class="link-btn" href="https://facebook.com" target="_blank" rel="noopener">
-        <span class="link-right"><span>f</span><span>صفحتنا على Facebook</span></span>
-        <span class="arrow">←</span>
-      </a>
+    <!-- أرقام الهواتف -->
+    <section class="section">
+      <div class="section-title">📞 أرقام الهواتف</div>
+      <div class="stack">
+        <div class="link-btn">
+          <a class="btn-main" href="tel:01050289969" style="text-decoration:none;color:inherit;">
+            <span class="icon-box icon-phone">📞</span>
+            <span class="text-group">
+              <span class="label">المبيعات وواتساب</span>
+              <span class="meta">01050289969</span>
+            </span>
+          </a>
+          <button class="copy-btn" type="button" onclick="copyText('01050289969', this)">نسخ</button>
+        </div>
 
-      <a class="link-btn" href="https://tiktok.com" target="_blank" rel="noopener">
-        <span class="link-right"><span>♪</span><span>تابعنا على TikTok</span></span>
-        <span class="arrow">←</span>
-      </a>
+        <div class="link-btn">
+          <a class="btn-main" href="tel:01096632259" style="text-decoration:none;color:inherit;">
+            <span class="icon-box icon-phone">☎️</span>
+            <span class="text-group">
+              <span class="label">الإدارة</span>
+              <span class="meta">01096632259</span>
+            </span>
+          </a>
+          <button class="copy-btn" type="button" onclick="copyText('01096632259', this)">نسخ</button>
+        </div>
+      </div>
+    </section>
 
-      <a class="link-btn" href="https://wa.me/201004005994" target="_blank" rel="noopener">
-        <span class="link-right"><span>💬</span><span>تواصل معنا WhatsApp</span></span>
-        <span class="arrow">←</span>
-      </a>
+    <!-- التحويلات -->
+    <section class="section">
+      <div class="section-title">💸 التحويلات (انستا باي + كاش)</div>
+      <div class="stack">
+        <div class="link-btn">
+          <div class="btn-main">
+            <span class="icon-box icon-transfer">💸</span>
+            <span class="text-group">
+              <span class="label">الرقم المعتمد (انستا باي + كاش)</span>
+              <span class="meta">01004005994</span>
+            </span>
+          </div>
+          <button class="copy-btn" type="button" onclick="copyText('01004005994', this)">نسخ الرقم</button>
+        </div>
+      </div>
+    </section>
 
-      <a class="link-btn" href="tel:01004005994">
-        <span class="link-right"><span>📞</span><span>اتصل بنا – 01004005994</span></span>
-        <span class="arrow">←</span>
-      </a>
+    <!-- روابط واتساب المباشرة -->
+    <section class="section">
+      <div class="section-title">💬 روابط واتساب المباشرة</div>
+      <div class="stack">
+        <a class="link-btn wa-highlight" href="https://wa.me/201050289969" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main">
+            <span class="icon-box icon-wa">💬</span>
+            <span class="text-group">
+              <span class="label">تواصل مباشر</span>
+              <span class="meta">wa.me/201050289969</span>
+            </span>
+          </span>
+          <span>فتح ←</span>
+        </a>
 
-      <a class="link-btn" href="tel:01096632259">
-        <span class="link-right"><span>📞</span><span>اتصل بنا – 01096632259</span></span>
-        <span class="arrow">←</span>
-      </a>
+        <a class="link-btn wa-highlight" href="https://wa.me/201050289969" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main">
+            <span class="icon-box icon-wa">🛍️</span>
+            <span class="text-group">
+              <span class="label">استفسار عن أي عرض</span>
+              <span class="meta">wa.me/201050289969</span>
+            </span>
+          </span>
+          <span>فتح ←</span>
+        </a>
 
-      <a class="link-btn" href="https://maps.google.com/?q=El+Bagour,+Menofia" target="_blank" rel="noopener">
-        <span class="link-right"><span>📍</span><span>موقعنا – الباجور</span></span>
-        <span class="arrow">←</span>
-      </a>
-    </div>
+        <a class="link-btn" href="https://chat.whatsapp.com/GORfdUQlNyEGb4HmASPb8D?s=sw&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main">
+            <span class="icon-box icon-wa">👥</span>
+            <span class="text-group">
+              <span class="label">لينك الواتس 1</span>
+              <span class="meta">chat.whatsapp.com/...GORfd</span>
+            </span>
+          </span>
+          <span>انضمام ←</span>
+        </a>
 
-    <div class="footer">BADR GROUP - الباجور - المنوفية</div>
+        <a class="link-btn" href="https://chat.whatsapp.com/KYJGbREmJp9FKiN0rnpJye?s=sh&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main">
+            <span class="icon-box icon-wa">👥</span>
+            <span class="text-group">
+              <span class="label">لينك الواتس 2</span>
+              <span class="meta">chat.whatsapp.com/...KYJGb</span>
+            </span>
+          </span>
+          <span>انضمام ←</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- روابط فيسبوك -->
+    <section class="section">
+      <div class="section-title">🔵 روابط فيسبوك</div>
+      <div class="stack">
+        <a class="link-btn fb-highlight" href="https://www.facebook.com/BadrGroupFoundation/?locale=ar_AR" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main">
+            <span class="icon-box icon-fb">f</span>
+            <span class="text-group">
+              <span class="label">الصفحة الرسمية</span>
+              <span class="meta">facebook.com/BadrGroupFoundation</span>
+            </span>
+          </span>
+          <span>زيارة ←</span>
+        </a>
+
+        <a class="link-btn fb-highlight" href="https://www.facebook.com/BadrGroupFoundation2/" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main">
+            <span class="icon-box icon-fb">f</span>
+            <span class="text-group">
+              <span class="label">صفحة فرع براند</span>
+              <span class="meta">facebook.com/BadrGroupFoundation2</span>
+            </span>
+          </span>
+          <span>زيارة ←</span>
+        </a>
+      </div>
+    </section>
   </main>
+
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
+
+  <script>
+    function copyText(value, btnEl) {
+      navigator.clipboard.writeText(value).then(() => {
+        const prevText = btnEl.textContent;
+        btnEl.textContent = "تم النسخ";
+        btnEl.classList.add("copied");
+
+        const toast = document.getElementById("toast");
+        toast.textContent = "تم نسخ: " + value;
+        toast.classList.add("show");
+
+        setTimeout(() => {
+          btnEl.textContent = prevText;
+          btnEl.classList.remove("copied");
+          toast.classList.remove("show");
+        }, 1800);
+      });
+    }
+  </script>
 </body>
 </html>
