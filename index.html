@@ -1,1 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيانات التواصل والروابط الرسمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #0f172a, #1e293b 55%, #0f172a);
+      --card: rgba(30, 41, 59, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --btn: rgba(15, 23, 42, 0.72);
+      --green: #25d366;
+      --blue: #1877f2;
+      --cyan: #38bdf8;
+      --orange: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      padding: 32px 16px 56px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Cairo", sans-serif;
+    }
+    .container {
+      width: 100%;
+      max-width: 520px;
+      padding: 28px 20px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
+    }
+    .header { text-align: center; margin-bottom: 26px; }
+    .badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    h1 { margin-bottom: 6px; font-size: 22px; font-weight: 800; }
+    .subtitle { color: var(--muted); font-size: 13.5px; }
+    .section { margin-bottom: 22px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-right: 4px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .link-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--btn);
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.16s ease;
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(51, 65, 85, 0.9);
+    }
+    .btn-main { min-width: 0; flex: 1; display: flex; align-items: center; gap: 12px; }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .icon-phone { background: rgba(56, 189, 248, 0.16); color: var(--cyan); }
+    .icon-transfer { background: rgba(245, 158, 11, 0.16); color: var(--orange); }
+    .icon-wa { background: rgba(37, 211, 102, 0.16); color: var(--green); }
+    .icon-fb { background: rgba(24, 119, 242, 0.18); color: #60a5fa; }
+    .icon-tiktok { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .icon-map { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .text-group { min-width: 0; display: flex; flex-direction: column; text-align: right; }
+    .label { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+    .meta {
+      direction: ltr;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align: right;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      cursor: pointer;
+      font-family: "Cairo", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .copy-btn.copied {
+      border-color: var(--green);
+      background: rgba(37, 211, 102, 0.22);
+      color: #86efac;
+    }
+    .wa-highlight {
+      border-color: rgba(37, 211, 102, 0.35);
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.18), rgba(22, 163, 74, 0.1));
+    }
+    .fb-highlight {
+      border-color: rgba(24, 119, 242, 0.35);
+      background: linear-gradient(135deg, rgba(24, 119, 242, 0.18), rgba(29, 78, 216, 0.1));
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      z-index: 999;
+      transform: translateX(-50%) translateY(20px);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      border-radius: 999px;
+      background: #0f172a;
+      padding: 10px 18px;
+      color: #f8fafc;
+      opacity: 0;
+      pointer-events: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">القنوات المعتمدة</div>
+      <h1>بيانات التواصل والروابط الرسمية</h1>
+      <p class="subtitle">تواصل مباشر، تحويلات، جروبات واتساب، وصفحات السوشيال ميديا</p>
+    </header>
 
+    <section class="section">
+      <div class="section-title">📞 أرقام الهواتف</div>
+      <div class="stack">
+        <div class="link-btn">
+          <a class="btn-main" href="tel:01050289969" style="text-decoration:none;color:inherit">
+            <span class="icon-box icon-phone">📞</span>
+            <span class="text-group"><span class="label">المبيعات وواتساب</span><span class="meta">01050289969</span></span>
+          </a>
+          <button class="copy-btn" type="button" onclick="copyText('01050289969', this)">نسخ</button>
+        </div>
+        <div class="link-btn">
+          <a class="btn-main" href="tel:01096632259" style="text-decoration:none;color:inherit">
+            <span class="icon-box icon-phone">☎️</span>
+            <span class="text-group"><span class="label">الإدارة</span><span class="meta">01096632259</span></span>
+          </a>
+          <button class="copy-btn" type="button" onclick="copyText('01096632259', this)">نسخ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">💸 التحويلات (انستا باي + كاش)</div>
+      <div class="stack">
+        <div class="link-btn">
+          <div class="btn-main">
+            <span class="icon-box icon-transfer">💸</span>
+            <span class="text-group"><span class="label">الرقم المعتمد</span><span class="meta">01004005994</span></span>
+          </div>
+          <button class="copy-btn" type="button" onclick="copyText('01004005994', this)">نسخ الرقم</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">💬 روابط واتساب المباشرة</div>
+      <div class="stack">
+        <a class="link-btn wa-highlight" href="https://wa.me/201050289969" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main"><span class="icon-box icon-wa">💬</span><span class="text-group"><span class="label">تواصل مباشر</span><span class="meta">wa.me/201050289969</span></span></span><span>فتح ←</span>
+        </a>
+        <a class="link-btn wa-highlight" href="https://wa.me/201050289969" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main"><span class="icon-box icon-wa">🛍️</span><span class="text-group"><span class="label">استفسار عن أي عرض</span><span class="meta">wa.me/201050289969</span></span></span><span>فتح ←</span>
+        </a>
+        <a class="link-btn" href="https://chat.whatsapp.com/GORfdUQlNyEGb4HmASPb8D?s=sw&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main"><span class="icon-box icon-wa">👥</span><span class="text-group"><span class="label">لينك الواتس 1</span><span class="meta">chat.whatsapp.com/...GORfd</span></span></span><span>انضمام ←</span>
+        </a>
+        <a class="link-btn" href="https://chat.whatsapp.com/KYJGbREmJp9FKiN0rnpJye?s=sh&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main"><span class="icon-box icon-wa">👥</span><span class="text-group"><span class="label">لينك الواتس 2</span><span class="meta">chat.whatsapp.com/...KYJGb</span></span></span><span>انضمام ←</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">🔵 روابط فيسبوك</div>
+      <div class="stack">
+        <a class="link-btn fb-highlight" href="https://www.facebook.com/BadrGroupFoundation/?locale=ar_AR" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main"><span class="icon-box icon-fb">f</span><span class="text-group"><span class="label">الصفحة الرسمية</span><span class="meta">facebook.com/BadrGroupFoundation</span></span></span><span>زيارة ←</span>
+        </a>
+        <a class="link-btn fb-highlight" href="https://www.facebook.com/BadrGroupFoundation2/" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main"><span class="icon-box icon-fb">f</span><span class="text-group"><span class="label">صفحة فرع براند</span><span class="meta">facebook.com/BadrGroupFoundation2</span></span></span><span>زيارة ←</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">🎵 روابط تيك توك</div>
+      <div class="stack">
+        <a class="link-btn" href="https://www.tiktok.com/@moolbadr" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main"><span class="icon-box icon-tiktok">♪</span><span class="text-group"><span class="label">تيك توك</span><span class="meta">tiktok.com/@moolbadr</span></span></span><span>زيارة ←</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">📍 موقعنا</div>
+      <div class="stack">
+        <a class="link-btn" href="https://maps.app.goo.gl/KfoMwPwt4n5wvkxh7?g_st=ac" target="_blank" rel="noopener noreferrer">
+          <span class="btn-main"><span class="icon-box icon-map">📍</span><span class="text-group"><span class="label">الموقع على خرائط Google</span><span class="meta">maps.app.goo.gl</span></span></span><span>فتح ←</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
+  <script>
+    function copyText(value, btnEl) {
+      navigator.clipboard.writeText(value).then(() => {
+        const prevText = btnEl.textContent;
+        btnEl.textContent = "تم النسخ";
+        btnEl.classList.add("copied");
+        const toast = document.getElementById("toast");
+        toast.textContent = "تم نسخ: " + value;
+        toast.classList.add("show");
+        setTimeout(() => {
+          btnEl.textContent = prevText;
+          btnEl.classList.remove("copied");
+          toast.classList.remove("show");
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
