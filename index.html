@@ -1,1 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BADR GROUP | عالم الأزياء والموضة</title>
+    <!-- خط القاهرة العصري -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --dark-bg: #0d0d11;
+            --card-bg: rgba(20, 20, 26, 0.88);
+            --text-main: #ffffff;
+            --text-muted: #c2c2cc;
+            --whatsapp: #25D366;
+            --facebook: #1877F2;
+            --tiktok: #ff0050;
+            --maps: #EA4335;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #1b1814 0%, #0a0a0d 100%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 12px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* حاوية الصفحة الكلية */
+        .page-layout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            z-index: 2;
+        }
+
+        /* الموديل على الجانبين (الشاشات الكبيرة) */
+        .side-model {
+            width: 280px;
+            height: 600px;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            border: 1.5px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+            flex-shrink: 0;
+            transition: transform 0.4s ease;
+        }
+
+        .side-model:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold);
+        }
+
+        .side-model img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .side-model::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 13, 0.8) 0%, transparent 40%);
+        }
+
+        .model-caption {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            background: rgba(18, 18, 22, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* الكارت الرئيسي (مستوحى تماماً من التصميم) */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(212, 175, 55, 0.35);
+            border-radius: 28px;
+            padding: 28px 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* اللوجو */
+        .logo-wrapper {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, #f3e5ab, #d4af37, #8a6213);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+            overflow: hidden;
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: #161618;
+            display: block;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            background: linear-gradient(to left, #fff, var(--gold-light), var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--gold-light);
+            margin-bottom: 18px;
+        }
+
+        /* شارات الفروع */
+        .branches-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .tag {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 14px;
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            border-color: var(--primary-gold);
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        /* بانر الموديل للموبايل */
+        .mobile-models-banner {
+            display: none;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .mobile-model-box {
+            flex: 1;
+            height: 140px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .mobile-model-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        /* عنوان القسم */
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-gold);
+            text-align: right;
+            margin: 16px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(212, 175, 55, 0.25);
+        }
+
+        /* بطاقات التواصل */
+        .contact-card {
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .contact-number {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.08);
+            opacity: 0.9;
+        }
+
+        .btn-call { background: linear-gradient(135deg, #d4af37, #b5891b); color: #111; }
+        .btn-wa { background: var(--whatsapp); }
+        .btn-copy { background: #2a2a35; border: 1px solid rgba(255,255,255,0.12); }
+
+        /* أيقونات فودافون كاش وإنستاباي الصغيرة */
+        .transfer-logos {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .mini-badge {
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .badge-vf { background: #e60000; color: #fff; border: 1px solid #ff4d4d; }
+        .badge-ip { background: #71229a; color: #fff; border: 1px solid #a150cc; }
+
+        /* أزرار السوشيال ميديا */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 12.5px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            border-color: var(--primary-gold);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .social-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .bg-wa { background: var(--whatsapp); }
+        .bg-fb { background: var(--facebook); }
+        .bg-tt { background: #000; border: 1px solid var(--tiktok); }
+        .bg-map { background: var(--maps); }
+
+        #toast {
+            visibility: hidden;
+            min-width: 230px;
+            background-color: var(--primary-gold);
+            color: #111;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 50px;
+            padding: 10px 18px;
+            position: fixed;
+            z-index: 99;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            font-size: 13.5px;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.3s, fadeout 0.3s 2.2s;
+        }
+
+        @keyframes fadein { from {bottom: 10px; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 10px; opacity: 0;} }
+
+        footer {
+            margin-top: 18px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 12px;
+        }
+
+        @media (max-width: 1024px) {
+            .side-model { display: none; }
+            .mobile-models-banner { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-layout">
+        <!-- الموديل على اليمين (عبايات سمرا وطرح) -->
+        <div class="side-model">
+            <img src="model2.jpg" alt="موديل عباية سمرا">
+            <span class="model-caption">عبايات سمرا & طرح</span>
+        </div>
+
+        <!-- الكرت الرئيسي -->
+        <div class="container">
+            <!-- اللوجو -->
+            <div class="logo-wrapper">
+                <img src="logo.jpg" alt="BADR GROUP Logo">
+            </div>
+            <div class="brand-sub">FASHION & APPAREL</div>
+
+            <h1>BADR GROUP</h1>
+            <p class="subtitle">ملابس كاجوال حريمي • عبايات سمرا • طرح • بادي</p>
+
+            <!-- الموديلين على الموبايل -->
+            <div class="mobile-models-banner">
+                <div class="mobile-model-box"><img src="model1.jpg" alt="كاجوال"></div>
+                <div class="mobile-model-box"><img src="model2.jpg" alt="عبايات"></div>
+            </div>
+
+            <!-- الفروع -->
+            <div class="branches-tags">
+                <span class="tag">مول بدر</span>
+                <span class="tag">Brand فاشون</span>
+                <span class="tag">بنات وبس ١</span>
+                <span class="tag">بدر</span>
+            </div>
+
+            <!-- أرقام التواصل والطلبات -->
+            <div class="section-title"><i class="fas fa-headset"></i> أرقام التواصل والطلبات</div>
+
+            <!-- المبيعات والأونلاين -->
+            <div class="contact-card">
+                <div class="contact-info">
+                    <span class="contact-label">المبيعات والأونلاين</span>
+                    <span class="contact-number">01050289969</span>
+                </div>
+                <div class="action-btns">
+                    <a href="tel:01050289969" class="icon-btn btn-call" title="اتصال"><i class="fas fa-phone-alt"></i></a>
+                    <a href="https://wa.me/201050289969" target="_blank" class="icon-btn btn-wa" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- الإدارة والاستفسارات -->
+            <div class="contact-card">
+                <div class="contact-info">
+                    <span class="contact-label">الإدارة والاستفسارات</span>
+                    <span class="contact-number">01096632259</span>
+                </div>
+                <div class="action-btns">
+                    <a href="tel:01096632259" class="icon-btn btn-call" title="اتصال"><i class="fas fa-phone-alt"></i></a>
+                    <a href="https://wa.me/201096632259" target="_blank" class="icon-btn btn-wa" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- خدمة العملاء (تم تعديله إلى 01050289969 بدلاً من القديم) -->
+            <div class="contact-card">
+                <div class="contact-info">
+                    <span class="contact-label">خدمة العملاء (فرعي)</span>
+                    <span class="contact-number">01050289969</span>
+                </div>
+                <div class="action-btns">
+                    <a href="tel:01050289969" class="icon-btn btn-call" title="اتصال"><i class="fas fa-phone-alt"></i></a>
+                    <a href="https://wa.me/201050289969" target="_blank" class="icon-btn btn-wa" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- التحويلات المالية -->
+            <div class="contact-card" style="border-color: rgba(212, 175, 55, 0.35);">
+                <div class="contact-info">
+                    <span class="contact-label">التحويلات المالية (فودافون كاش / إنستاباي)</span>
+                    <span class="contact-number">01004005994</span>
+                    <div class="transfer-logos">
+                        <span class="mini-badge badge-vf">فودافون كاش</span>
+                        <span class="mini-badge badge-ip">إنستاباي</span>
+                    </div>
+                </div>
+                <div class="action-btns">
+                    <button onclick="copyNumber('01004005994')" class="icon-btn btn-copy" title="نسخ الرقم">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- منصات التواصل -->
+            <div class="section-title"><i class="fas fa-globe"></i> تابعونا واطلبوا أحدث الموديلات</div>
+            
+            <div class="social-grid">
+                <a href="ضع_رابط_جروب_الواتساب_الأول" target="_blank" class="social-link">
+                    <div class="social-icon bg-wa"><i class="fab fa-whatsapp"></i></div>
+                    <span>جروب واتساب ١</span>
+                </a>
+                <a href="ضع_رابط_جروب_الواتساب_الثاني" target="_blank" class="social-link">
+                    <div class="social-icon bg-wa"><i class="fab fa-whatsapp"></i></div>
+                    <span>جروب واتساب ٢</span>
+                </a>
+                <a href="https://www.facebook.com/BadrGroupFoundation" target="_blank" class="social-link">
+                    <div class="social-icon bg-fb"><i class="fab fa-facebook-f"></i></div>
+                    <span>فيسبوك الرئيسي</span>
+                </a>
+                <a href="ضع_رابط_فيسبوك_براند_فاشون" target="_blank" class="social-link">
+                    <div class="social-icon bg-fb"><i class="fab fa-facebook-f"></i></div>
+                    <span>Brand فاشون</span>
+                </a>
+                <a href="https://www.tiktok.com/@moolbadr" target="_blank" class="social-link" style="grid-column: span 2;">
+                    <div class="social-icon bg-tt"><i class="fab fa-tiktok"></i></div>
+                    <span>تيك توك مول بدر (@moolbadr)</span>
+                </a>
+                <a href="ضع_رابط_خرائط_جوجل" target="_blank" class="social-link" style="grid-column: span 2; justify-content: center;">
+                    <div class="social-icon bg-map"><i class="fas fa-map-marker-alt"></i></div>
+                    <span>موقعنا (الباجور - شارع النبايعة)</span>
+                </a>
+            </div>
+
+            <footer>
+                <p><i class="fas fa-map-pin" style="color: var(--primary-gold);"></i> المنوفية - الباجور - شارع النبايعة</p>
+                <p style="margin-top: 4px;">جميع الحقوق محفوظة © BADR GROUP</p>
+            </footer>
+        </div>
+
+        <!-- الموديل على اليسار (كاجوال حريمي وبليزر) -->
+        <div class="side-model">
+            <img src="model1.jpg" alt="موديل كاجوال حريمي">
+            <span class="model-caption">كاجوال حريمي & بادي</span>
+        </div>
+    </div>
+
+    <div id="toast"><i class="fas fa-check-circle"></i> تم نسخ رقم التحويل بنجاح!</div>
+
+    <script>
+        function copyNumber(num) {
+            navigator.clipboard.writeText(num).then(function() {
+                var toast = document.getElementById("toast");
+                toast.className = "show";
+                setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2500);
+            });
+        }
+    </script>
+
+</body>
+</html>
 
