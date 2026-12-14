@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badr Group | ملابس كاجوال حريمي وعبايات وطرح</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #141210;
+      --card-dark: #1d1a16;
+      --card-hover: #26221c;
+      --gold-light: #f3d999;
+      --gold-main: #d4af37;
+      --gold-dark: #9c7c21;
+      --text-main: #f8f5ee;
+      --text-muted: #c2b8a3;
+      --border-gold: rgba(212, 175, 55, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 0%, #2a241b 0%, #141210 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 14px 50px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .main-frame {
+      width: 100%;
+      max-width: 960px;
+      border: 1.5px solid var(--gold-main);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(29, 26, 22, 0.92) 0%, rgba(20, 18, 16, 0.98) 100%);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(212, 175, 55, 0.08);
+      padding: 36px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Header & Logo */
+    .header-section {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .crown-logo {
+      width: 95px;
+      height: 95px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .brand-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .branches-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .branch-pill {
+      padding: 6px 18px;
+      border: 1px solid var(--gold-main);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* Central Links Grid */
+    .content-wrapper {
+      max-width: 580px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Payment Box */
+    .payment-badges {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .badge-instapay {
+      background: #4e2a84;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .badge-vodafone {
+      background: #e60000;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #12100e;
+      border: 1px dashed var(--gold-main);
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    .copy-number {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--gold-light);
+      direction: ltr;
+    }
+
+    .btn-copy {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      color: #141210;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-copy:active {
+      transform: scale(0.95);
+    }
+
+    /* Action Buttons & Links */
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--gold-main);
+      transform: translateY(-2px);
+    }
+
+    .link-btn span.num {
+      direction: ltr;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Collection Gallery Section */
+    .gallery-section {
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .gallery-header h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .gallery-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .model-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .model-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-main);
+    }
+
+    .model-img-wrap {
+      width: 100%;
+      height: 310px;
+      overflow: hidden;
+      background: #24201b;
+    }
+
+    .model-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .model-card:hover .model-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .model-caption {
+      padding: 12px 14px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(29, 26, 22, 0.95) 0%, #141210 100%);
+    }
+
+    .model-caption h3 {
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .order-mini-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #141210;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main));
+      padding: 5px 14px;
+      border-radius: 50px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--gold-main);
+      color: #141210;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      .row-2col {
+        grid-template-columns: 1fr;
+      }
+      .model-img-wrap {
+        height: 270px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-frame">
+    <!-- Header -->
+    <header class="header-section">
+      <div class="crown-logo">
+        <svg viewBox="0 0 120 120" width="90" height="90">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3d999" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#9c7c21" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-dasharray="6 3" />
+          <path d="M35 38 L45 24 L60 34 L75 24 L85 38 Z" fill="url(#goldGrad)" />
+          <text x="60" y="80" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="38" fill="url(#goldGrad)">BG</text>
+        </svg>
+      </div>
+      <h1 class="brand-title">BADR GROUP</h1>
+      <p class="brand-subtitle">ملابس كاجوال حريمي • طرح • بادي</p>
+      <div class="branches-row">
+        <span class="branch-pill">مول بدر</span>
+        <span class="branch-pill">براند فاشون</span>
+        <span class="branch-pill">بنات وبس 1</span>
+        <span class="branch-pill">بدر استور</span>
+      </div>
+    </header>
+
+    <!-- Main Links & Transfers -->
+    <main class="content-wrapper">
+      
+      <!-- Transfers -->
+      <section class="card">
+        <div class="card-title">💸 التحويلات (انستا باي + فودافون كاش)</div>
+        <div class="payment-badges">
+          <div class="badge-instapay">⚡ InstaPay</div>
+          <div class="badge-vodafone">📱 Vodafone Cash</div>
+        </div>
+        <div class="copy-box">
+          <span class="copy-number" id="transferNum">01004005994</span>
+          <button class="btn-copy" onclick="copyText('01004005994')">نسخ الرقم</button>
+        </div>
+      </section>
+
+      <!-- Phone Numbers -->
+      <section class="card">
+        <div class="card-title">📞 أرقام الهواتف الرسمية</div>
+        <div class="links-stack">
+          <a href="tel:01050289969" class="link-btn">
+            <span>المبيعات وواتساب</span>
+            <span class="num">01050289969</span>
+          </a>
+          <a href="tel:01096632259" class="link-btn">
+            <span>الإدارة</span>
+            <span class="num">01096632259</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- WhatsApp Links -->
+      <section class="card">
+        <div class="card-title">💬 روابط واتساب المباشرة</div>
+        <div class="links-stack">
+          <a href="https://wa.me/201050289969" target="_blank" rel="noopener" class="link-btn">
+            <span>تواصل مباشر مع المبيعات</span>
+            <span>↗</span>
+          </a>
+          <a href="https://wa.me/201050289969?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6" target="_blank" rel="noopener" class="link-btn">
+            <span>استفسار عن أي عرض</span>
+            <span>↗</span>
+          </a>
+          <div class="row-2col">
+            <a href="https://chat.whatsapp.com/GORfdUQlNyEGb4HmASPb8D?s=sw&p=a&iam=2" target="_blank" rel="noopener" class="link-btn">
+              <span>جروب واتساب 1</span>
+              <span>👥</span>
+            </a>
+            <a href="https://chat.whatsapp.com/KYJGbREmJp9FKiN0rnpJye?s=sh&p=a&iam=2" target="_blank" rel="noopener" class="link-btn">
+              <span>جروب واتساب 2</span>
+              <span>👥</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social & Location -->
+      <section class="card">
+        <div class="card-title">🌐 تابعونا وموقعنا على الخريطة</div>
+        <div class="links-stack">
+          <div class="row-2col">
+            <a href="https://www.facebook.com/BadrGroupFoundation/?locale=ar_AR" target="_blank" rel="noopener" class="link-btn">
+              <span>فيسبوك (الرسمية)</span>
+              <span>🔵</span>
+            </a>
+            <a href="https://www.facebook.com/BadrGroupFoundation2/" target="_blank" rel="noopener" class="link-btn">
+              <span>فيسبوك (فرع براند)</span>
+              <span>🔵</span>
+            </a>
+          </div>
+          <a href="https://www.tiktok.com/@moolbadr" target="_blank" rel="noopener" class="link-btn">
+            <span>حساب تيك توك الرسمي (@moolbadr)</span>
+            <span>🎵</span>
+          </a>
+          <a href="https://maps.app.goo.gl/KfoMwPwt4n5wvkxh7?g_st=ac" target="_blank" rel="noopener" class="link-btn">
+            <span>📍 موقعنا على خرائط جوجل</span>
+            <span>افتح الخريطة ↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Luxury Casual Collection Gallery -->
+    <section class="gallery-section">
+      <div class="gallery-header">
+        <h2>✨ أحدث تشكيلة كاجوال حريمي</h2>
+        <p>متوفرة الآن في جميع فروع Badr Group</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="model-card">
+          <div class="model-img-wrap">
+            <img src="images/model-1.webp" alt="طقم كاجوال بولو بيج وزيتي" loading="lazy" />
+          </div>
+          <div class="model-caption">
+            <h3>طقم بولو كاجوال مزدوج</h3>
+            <a href="https://wa.me/201050289969?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B7%D9%82%D9%85%20%D8%A8%D9%88%D9%84%D9%88%20%D9%83%D8%A7%D8%AC%D9%88%D8%A7%D9%84" target="_blank" rel="noopener" class="order-mini-btn">اطلبي الآن واتساب</a>
+          </div>
+        </div>
+
+        <div class="model-card">
+          <div class="model-img-wrap">
+            <img src="images/model-2.jpg" alt="طقم سويت شيرت بيج واسع" loading="lazy" />
+          </div>
+          <div class="model-caption">
+            <h3>طقم سويت شيرت بيج فخم</h3>
+            <a href="https://wa.me/201050289969?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B7%D9%82%D9%85%20%D8%B3%D9%88%D9%8A%D8%AA%20%D8%B4%D9%8A%D8%B1%D8%AA%20%D8%A8%D9%8A%D8%AC" target="_blank" rel="noopener" class="order-mini-btn">اطلبي الآن واتساب</a>
+          </div>
+        </div>
+
+        <div class="model-card">
+          <div class="model-img-wrap">
+            <img src="images/model-3.jpg" alt="طقم كاجوال زيتي عصري" loading="lazy" />
+          </div>
+          <div class="model-caption">
+            <h3>طقم كاجوال زيتي أوفر سايز</h3>
+            <a href="https://wa.me/201050289969?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B7%D9%82%D9%85%20%D9%83%D8%A7%D8%AC%D9%88%D8%A7%D9%84%20%D8%B2%D9%8A%D8%AA%D9%8A" target="_blank" rel="noopener" class="order-mini-btn">اطلبي الآن واتساب</a>
+          </div>
+        </div>
+
+        <div class="model-card">
+          <div class="model-img-wrap">
+            <img src="images/model-4.avif" alt="طقم كاجوال كحلي مخطط" loading="lazy" />
+          </div>
+          <div class="model-caption">
+            <h3>طقم كاجوال كحلي بلمسة حمراء</h3>
+            <a href="https://wa.me/201050289969?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B7%D9%82%D9%85%20%D9%83%D8%A7%D8%AC%D9%88%D8%A7%D9%84%20%D9%83%D8%AD%D9%84%D9%8A" target="_blank" rel="noopener" class="order-mini-btn">اطلبي الآن واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toastMsg">تم نسخ رقم التحويل بنجاح ✅</div>
+
+  <script>
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toastMsg');
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>
