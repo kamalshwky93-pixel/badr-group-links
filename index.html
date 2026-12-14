@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BADR GROUP | عالم الأزياء والموضة</title>
-    <!-- خط القاهرة العصري -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <!-- أيقونات FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
@@ -42,7 +40,6 @@
             position: relative;
         }
 
-        /* حاوية الصفحة الكلية */
         .page-layout {
             display: flex;
             align-items: center;
@@ -53,7 +50,6 @@
             z-index: 2;
         }
 
-        /* الموديل على الجانبين (الشاشات الكبيرة) */
         .side-model {
             width: 280px;
             height: 600px;
@@ -64,6 +60,7 @@
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
             flex-shrink: 0;
             transition: transform 0.4s ease;
+            background: rgba(255, 255, 255, 0.03);
         }
 
         .side-model:hover {
@@ -102,7 +99,6 @@
             white-space: nowrap;
         }
 
-        /* الكارت الرئيسي (مستوحى تماماً من التصميم) */
         .container {
             width: 100%;
             max-width: 480px;
@@ -122,7 +118,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* اللوجو */
         .logo-wrapper {
             width: 120px;
             height: 120px;
@@ -132,6 +127,9 @@
             background: linear-gradient(135deg, #f3e5ab, #d4af37, #8a6213);
             box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
             overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .logo-wrapper img {
@@ -169,7 +167,6 @@
             margin-bottom: 18px;
         }
 
-        /* شارات الفروع */
         .branches-tags {
             display: flex;
             flex-wrap: wrap;
@@ -194,7 +191,6 @@
             background: rgba(212, 175, 55, 0.15);
         }
 
-        /* بانر الموديل للموبايل */
         .mobile-models-banner {
             display: none;
             gap: 8px;
@@ -207,6 +203,7 @@
             border-radius: 16px;
             overflow: hidden;
             border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(255, 255, 255, 0.03);
         }
 
         .mobile-model-box img {
@@ -216,7 +213,6 @@
             object-position: top;
         }
 
-        /* عنوان القسم */
         .section-title {
             font-size: 13px;
             font-weight: 700;
@@ -235,7 +231,6 @@
             background: rgba(212, 175, 55, 0.25);
         }
 
-        /* بطاقات التواصل */
         .contact-card {
             background: rgba(255, 255, 255, 0.035);
             border: 1px solid rgba(255, 255, 255, 0.07);
@@ -302,13 +297,12 @@
         .btn-wa { background: var(--whatsapp); }
         .btn-copy { background: #2a2a35; border: 1px solid rgba(255,255,255,0.12); }
 
-        /* أيقونات فودافون كاش وإنستاباي الصغيرة */
         .transfer-logos {
             display: inline-flex;
             align-items: center;
             gap: 4px;
             vertical-align: middle;
-            margin-left: 8px;
+            margin-right: 6px;
         }
 
         .mini-badge {
@@ -321,7 +315,6 @@
         .badge-vf { background: #e60000; color: #fff; border: 1px solid #ff4d4d; }
         .badge-ip { background: #71229a; color: #fff; border: 1px solid #a150cc; }
 
-        /* أزرار السوشيال ميديا */
         .social-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -410,25 +403,24 @@
     <div class="page-layout">
         <!-- الموديل على اليمين (عبايات سمرا وطرح) -->
         <div class="side-model">
-            <img src="model2.jpg" alt="موديل عباية سمرا">
+            <img data-base="model2" src="model2.jpg" alt="عبايات سمرا">
             <span class="model-caption">عبايات سمرا & طرح</span>
         </div>
 
         <!-- الكرت الرئيسي -->
         <div class="container">
-            <!-- اللوجو -->
             <div class="logo-wrapper">
-                <img src="logo.jpg" alt="BADR GROUP Logo">
+                <img data-base="logo" src="logo.jpg" alt="BADR GROUP Logo">
             </div>
             <div class="brand-sub">FASHION & APPAREL</div>
 
             <h1>BADR GROUP</h1>
-            <p class="subtitle">ملابس كاجوال حريمي • عبايات سمرا • طرح • بادي</p>
+            <p class="subtitle">ملابس كاجوال حريمي • عبايات سمرا • طرح • بدى</p>
 
             <!-- الموديلين على الموبايل -->
             <div class="mobile-models-banner">
-                <div class="mobile-model-box"><img src="model1.jpg" alt="كاجوال"></div>
-                <div class="mobile-model-box"><img src="model2.jpg" alt="عبايات"></div>
+                <div class="mobile-model-box"><img data-base="model1" src="model1.jpg" alt="كاجوال"></div>
+                <div class="mobile-model-box"><img data-base="model2" src="model2.jpg" alt="عبايات"></div>
             </div>
 
             <!-- الفروع -->
@@ -442,7 +434,6 @@
             <!-- أرقام التواصل والطلبات -->
             <div class="section-title"><i class="fas fa-headset"></i> أرقام التواصل والطلبات</div>
 
-            <!-- المبيعات والأونلاين -->
             <div class="contact-card">
                 <div class="contact-info">
                     <span class="contact-label">المبيعات والأونلاين</span>
@@ -454,7 +445,6 @@
                 </div>
             </div>
 
-            <!-- الإدارة والاستفسارات -->
             <div class="contact-card">
                 <div class="contact-info">
                     <span class="contact-label">الإدارة والاستفسارات</span>
@@ -466,7 +456,6 @@
                 </div>
             </div>
 
-            <!-- خدمة العملاء (تم تعديله إلى 01050289969 بدلاً من القديم) -->
             <div class="contact-card">
                 <div class="contact-info">
                     <span class="contact-label">خدمة العملاء (فرعي)</span>
@@ -478,7 +467,6 @@
                 </div>
             </div>
 
-            <!-- التحويلات المالية -->
             <div class="contact-card" style="border-color: rgba(212, 175, 55, 0.35);">
                 <div class="contact-info">
                     <span class="contact-label">التحويلات المالية (فودافون كاش / إنستاباي)</span>
@@ -531,10 +519,10 @@
             </footer>
         </div>
 
-        <!-- الموديل على اليسار (كاجوال حريمي وبليزر) -->
+        <!-- الموديل على اليسار (كاجوال حريمي وبدى) -->
         <div class="side-model">
-            <img src="model1.jpg" alt="موديل كاجوال حريمي">
-            <span class="model-caption">كاجوال حريمي & بادي</span>
+            <img data-base="model1" src="model1.jpg" alt="كاجوال حريمي">
+            <span class="model-caption">كاجوال حريمي & بدى</span>
         </div>
     </div>
 
@@ -548,8 +536,22 @@
                 setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2500);
             });
         }
+
+        // تجربة امتدادات بديلة تلقائياً لو الصورة مرفوعة بصيغة أخرى غير .jpg
+        const extensions = ['.png', '.jpeg', '.webp'];
+        document.querySelectorAll('img[data-base]').forEach(img => {
+            let extIndex = 0;
+            const baseName = img.getAttribute('data-base');
+            img.addEventListener('error', function handleFallback() {
+                if (extIndex < extensions.length) {
+                    img.src = baseName + extensions[extIndex];
+                    extIndex++;
+                } else {
+                    img.removeEventListener('error', handleFallback);
+                }
+            });
+        });
     </script>
 
 </body>
 </html>
-
