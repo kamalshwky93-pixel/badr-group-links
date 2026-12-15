@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BADR GROUP | ملابس كاجوال حريمي و طرحه وبدى</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            cinzel: ['Cinzel', 'serif'],
+          },
+          colors: {
+            charcoal: {
+              deep: '#12100E',
+              card: '#1B1814',
+              elevated: '#24201B',
+            },
+            gold: {
+              light: '#F3D999',
+              main: '#D4AF37',
+              dark: '#9C7C21',
+            },
+            roseCasual: {
+              main: '#E5989B',
+              soft: '#F4C2C2',
+              plum: '#4A1E2D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #12100E;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 15% 35%, rgba(229, 152, 155, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 75%, rgba(212, 175, 55, 0.07) 0%, transparent 45%);
+      color: #FAF6F0;
+      overflow-x: hidden;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #F3D999 0%, #D4AF37 52%, #9C7C21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .outer-luxury-border {
+      background: linear-gradient(180deg, #1B1814 0%, #12100E 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 0 32px rgba(212, 175, 55, 0.05);
+    }
+
+    .brand-surface {
+      background: rgba(27, 24, 20, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .brand-surface:hover {
+      border-color: rgba(212, 175, 55, 0.68);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .action-item {
+      transition: all 0.22s ease;
+    }
+
+    .action-item:hover {
+      transform: translateX(-4px);
+      border-color: rgba(212, 175, 55, 0.65);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* Casual Lookbook Cards & Lightbox */
+    .look-card {
+      background: linear-gradient(180deg, rgba(31, 27, 23, 0.96) 0%, rgba(18, 16, 14, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .look-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.8);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(232, 155, 176, 0.12);
+    }
+
+    .look-artwork-frame {
+      background: radial-gradient(circle at 50% 25%, rgba(243, 217, 153, 0.12) 0%, rgba(20, 18, 16, 0.95) 75%);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #12100E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6B551A;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-5 px-3 sm:px-6">
+
+  <!-- Toast Confirmation Banner -->
+  <div id="toastNotice" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-charcoal-elevated text-gold-light border border-gold-main px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-extrabold">
+      <span class="w-7 h-7 rounded-full bg-gold-main/20 text-gold-main flex items-center justify-center">
+        <i class="fa-solid fa-check"></i>
+      </span>
+      <span id="toastText">تم النسخ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Replacing Any Look Image Locally -->
+  <input type="file" id="customLookFileInput" accept="image/*" class="hidden" onchange="handleCustomLookUpload(event)" />
+
+  <!-- Lightbox Preview Modal -->
+  <div id="lookLightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeLightboxOnBackdrop(event)">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-charcoal-card border-2 border-gold-main/70 p-5 sm:p-6 shadow-2xl">
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        aria-label="إغلاق المعاينة"
+        class="w-10 h-10 rounded-full bg-charcoal-elevated hover:bg-gold-main text-gold-light hover:text-charcoal-deep border border-gold-main/40 flex items-center justify-center transition cursor-pointer float-left"
+      >
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <span id="lightboxBranchBadge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-roseCasual-main/15 text-roseCasual-soft border border-roseCasual-main/35 mb-1.5">
+          مول بدر
+        </span>
+        <h3 id="lightboxTitle" class="text-xl font-black gold-text">إطلالة كاجوال</h3>
+        <p id="lightboxSubtitle" class="text-xs text-stone-400 mt-0.5">ملابس كاجوال حريمي وطرح وبدى</p>
+      </div>
+
+      <div id="lightboxVisualContainer" class="w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-gold-main/30 flex items-center justify-center bg-charcoal-deep mb-5"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          id="lightboxReplaceBtn"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal-elevated hover:bg-gold-main/20 text-gold-light border border-gold-main/40 text-xs font-extrabold transition cursor-pointer"
+        >
+          <i class="fa-solid fa-camera"></i>
+          <span>تغيير صورة هذه الإطلالة من جهازي</span>
+        </button>
+
+        <a
+          id="lightboxWhatsappLink"
+          href="https://wa.me/201050289969"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-l from-gold-light via-gold-main to-gold-dark text-charcoal-deep text-xs sm:text-sm font-black hover:brightness-105 transition"
+        >
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>اطلبي هذه الإطلالة واتساب</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Page Container -->
+  <div class="outer-luxury-border max-w-5xl mx-auto rounded-[2rem] p-5 sm:p-9 relative">
+
+    <!-- Top Quick Navigation -->
+    <nav class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-7 border-b border-gold-main/20">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+        <span class="px-3 py-1 rounded-full bg-gold-main/15 text-gold-light border border-gold-main/30">
+          طابع فاخر
+        </span>
+        <span class="px-3 py-1 rounded-full bg-roseCasual-main/15 text-roseCasual-soft border border-roseCasual-main/35">
+          تشكيلة كاجوال حريمي
+        </span>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          خدمة سريعة
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-extrabold">
+        <a href="#branches-section" class="px-3.5 py-1.5 rounded-xl bg-charcoal-elevated hover:bg-gold-main/15 text-gold-light border border-gold-main/30 transition">
+          الفروع
+        </a>
+        <a href="#lookbook-section" class="px-3.5 py-1.5 rounded-xl bg-roseCasual-plum/60 hover:bg-roseCasual-main/25 text-roseCasual-soft border border-roseCasual-main/40 transition">
+          صور الكاجوال
+        </a>
+        <a href="#contact-section" class="px-3.5 py-1.5 rounded-xl bg-charcoal-elevated hover:bg-gold-main/15 text-gold-light border border-gold-main/30 transition">
+          التواصل والروابط
+        </a>
+      </div>
+    </nav>
+
+    <!-- ================= 1. HEADER: CUSTOM BG CROWN LOGO, BRAND NAME, DESCRIPTION & 4 BRANCHES ================= -->
+    <header id="branches-section" class="text-center mb-9">
+      <!-- Ornate Gold Crown + BG Monogram Emblem -->
+      <div class="inline-flex items-center justify-center mb-3">
+        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-gold-main/20 to-charcoal-elevated border-2 border-gold-main/70 flex items-center justify-center shadow-lg">
+          <svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="لوجو BADR GROUP">
+            <defs>
+              <linearGradient id="badrGoldGrad" x1="15" y1="15" x2="125" y2="125" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F3D999" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#9C7C21" />
+              </linearGradient>
+            </defs>
+            <circle cx="70" cy="70" r="62" stroke="url(#badrGoldGrad)" stroke-width="2" stroke-dasharray="5 4" opacity="0.85" />
+            <!-- Gold Crown -->
+            <path d="M36 44L45 23L70 36L95 23L104 44H36Z" fill="url(#badrGoldGrad)" fill-opacity="0.25" stroke="url(#badrGoldGrad)" stroke-width="2.6" stroke-linejoin="round" />
+            <circle cx="45" cy="20" r="3" fill="#F3D999" />
+            <circle cx="70" cy="16" r="3.6" fill="#F3D999" />
+            <circle cx="95" cy="20" r="3" fill="#F3D999" />
+            <!-- Ornate BG Monogram -->
+            <text x="70" y="92" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="44" fill="url(#badrGoldGrad)" letter-spacing="2">BG</text>
+            <!-- Soft Rose Casual Accent Line -->
+            <line x1="42" y1="105" x2="98" y2="105" stroke="#E5989B" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Brand Name Directly Below Logo -->
+      <h1 class="font-cinzel text-3xl sm:text-5xl font-extrabold tracking-[0.16em] gold-text mb-3">
+        BADR GROUP
+      </h1>
+
+      <!-- Description Directly Below Brand Name -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-roseCasual-plum/50 border border-roseCasual-main/45 text-roseCasual-soft font-extrabold text-sm sm:text-lg mb-6">
+        <i class="fa-solid fa-sparkles text-gold-light"></i>
+        <span>ملابس كاجوال حريمي و طرحه وبدى</span>
+        <i class="fa-solid fa-sparkles text-gold-light"></i>
+      </div>
+
+      <!-- 4 Branches: مول بدر - براند - بدر - بنات وبس 1 -->
+      <div class="max-w-3xl mx-auto">
+        <p class="text-xs font-bold text-stone-400 mb-3">فروعنا:</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="brand-surface rounded-2xl py-3 px-3 flex items-center justify-center gap-2 border border-gold-main/40">
+            <i class="fa-solid fa-shop text-gold-main text-sm"></i>
+            <span class="font-extrabold text-sm sm:text-base text-gold-light">مول بدر</span>
+          </div>
+          <div class="brand-surface rounded-2xl py-3 px-3 flex items-center justify-center gap-2 border border-roseCasual-main/45">
+            <i class="fa-solid fa-crown text-roseCasual-main text-sm"></i>
+            <span class="font-extrabold text-sm sm:text-base text-roseCasual-soft">براند</span>
+          </div>
+          <div class="brand-surface rounded-2xl py-3 px-3 flex items-center justify-center gap-2 border border-gold-main/40">
+            <i class="fa-solid fa-star text-gold-main text-sm"></i>
+            <span class="font-extrabold text-sm sm:text-base text-gold-light">بدر</span>
+          </div>
+          <div class="brand-surface rounded-2xl py-3 px-3 flex items-center justify-center gap-2 border border-roseCasual-main/45">
+            <i class="fa-solid fa-heart text-roseCasual-main text-sm"></i>
+            <span class="font-extrabold text-sm sm:text-base text-roseCasual-soft">بنات وبس 1</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= 1.5 WOMEN'S CASUAL CLOTHING, BODY & SCARVES GALLERY (8 LOOKS) ================= -->
+    <section id="lookbook-section" class="max-w-5xl mx-auto mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-roseCasual-main/15 text-roseCasual-soft border border-roseCasual-main/35 mb-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-gold-light"></i>
+            <span>كتالوج إطلالات كاجوال حريمي وبديهات وطرح</span>
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black gold-text">
+            صور ملابس كاجوال حريمي وبديهات وطرح
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-400 mt-0.5">
+            اضغطي على أي صورة للمعاينة المكبرة، أو استبدليها بصورة من جهازك، أو اطلبيها مباشرة عبر واتساب
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="resetAllCustomLooks()"
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-charcoal-elevated hover:bg-gold-main/15 text-stone-300 hover:text-gold-light border border-gold-main/30 text-xs font-bold transition cursor-pointer"
+        >
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>استعادة الصور الافتراضية</span>
+        </button>
+      </div>
+
+      <!-- 8 Responsive Cards Grid -->
+      <div id="casualLookbookGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ================= 2. TRANSFERS, PHONES & OFFICIAL LINKS ================= -->
+    <section id="contact-section" class="max-w-4xl mx-auto space-y-6 mb-12">
+
+      <!-- Transfers Card: InstaPay + Vodafone Cash + 01004005994 -->
+      <div class="brand-surface rounded-3xl p-5 sm:p-7 border-2 border-gold-main/55 bg-gradient-to-l from-charcoal-elevated via-charcoal-card to-roseCasual-plum/20">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-right">
+            <span class="inline-flex items-center gap-2 text-xs font-extrabold px-3.5 py-1 rounded-full bg-gold-main/15 text-gold-light border border-gold-main/35 mb-2">
+              <i class="fa-solid fa-money-bill-transfer"></i>
+              <span>التحويلات (انستا باي + كاش)</span>
+            </span>
+            <h2 class="text-lg sm:text-xl font-black text-white mb-3">
+              الرقم المعتمد للتحويل
+            </h2>
+
+            <!-- InstaPay & Vodafone Cash Badges -->
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <div class="flex items-center gap-2.5 bg-charcoal-deep/90 border border-purple-400/40 px-3.5 py-2 rounded-2xl">
+                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-700 via-fuchsia-600 to-amber-500 text-white font-black flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-bolt"></i>
+                </span>
+                <div class="text-right leading-tight">
+                  <span class="block text-xs font-black text-purple-200">InstaPay</span>
+                  <span class="block text-[11px] font-bold text-amber-300">انستا باي</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 bg-charcoal-deep/90 border border-red-500/40 px-3.5 py-2 rounded-2xl">
+                <span class="w-8 h-8 rounded-xl bg-red-600 text-white font-black flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-wallet"></i>
+                </span>
+                <div class="text-right leading-tight">
+                  <span class="block text-xs font-black text-red-200">Vodafone Cash</span>
+                  <span class="block text-[11px] font-bold text-stone-300">فودافون كاش</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Number & Quick Copy -->
+          <div class="w-full md:w-auto flex flex-col items-center bg-charcoal-deep border border-dashed border-gold-main rounded-2xl p-4 sm:px-6">
+            <span class="text-xs font-bold text-stone-400 mb-1">الرقم المعتمد</span>
+            <div dir="ltr" class="text-2xl sm:text-3xl font-black tracking-wider gold-text select-all mb-3">
+              01004005994
+            </div>
+            <button
+              type="button"
+              onclick="copyTextValue('01004005994', 'رقم التحويلات (انستا باي + كاش)')"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-l from-gold-light via-gold-main to-gold-dark text-charcoal-deep font-black text-sm px-6 py-2.5 rounded-xl hover:brightness-105 active:scale-95 transition cursor-pointer"
+            >
+              <i class="fa-regular fa-copy"></i>
+              <span>نسخ الرقم</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Columns: Phone Numbers & Direct WhatsApp Links -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Phone Numbers + Map Location -->
+        <div class="brand-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 pb-3 mb-4 border-b border-gold-main/20">
+              <div class="w-10 h-10 rounded-2xl bg-gold-main/15 text-gold-light flex items-center justify-center text-lg border border-gold-main/30">
+                <i class="fa-solid fa-phone-volume"></i>
+              </div>
+              <div>
+                <h2 class="text-lg font-extrabold text-white">أرقام الهواتف</h2>
+                <p class="text-xs text-stone-400">المبيعات وواتساب والإدارة</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Sales & WhatsApp: 01050289969 -->
+              <div class="bg-charcoal-deep/85 border border-gold-main/25 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-xs font-extrabold text-roseCasual-main">المبيعات وواتساب</span>
+                  <a href="tel:01050289969" dir="ltr" class="text-lg font-black text-gold-light hover:underline">
+                    01050289969
+                  </a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="copyTextValue('01050289969', 'المبيعات وواتساب')"
+                    title="نسخ الرقم"
+                    class="w-10 h-10 rounded-xl bg-charcoal-elevated hover:bg-gold-main/20 text-gold-light border border-gold-main/30 flex items-center justify-center transition cursor-pointer"
+                  >
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                  <a
+                    href="tel:01050289969"
+                    title="اتصال مباشر"
+                    class="w-10 h-10 rounded-xl bg-gold-main text-charcoal-deep hover:bg-gold-light flex items-center justify-center font-bold transition"
+                  >
+                    <i class="fa-solid fa-phone"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Management: 01096632259 -->
+              <div class="bg-charcoal-deep/85 border border-gold-main/25 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-xs font-extrabold text-gold-main">الإدارة</span>
+                  <a href="tel:01096632259" dir="ltr" class="text-lg font-black text-gold-light hover:underline">
+                    01096632259
+                  </a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="copyTextValue('01096632259', 'الإدارة')"
+                    title="نسخ الرقم"
+                    class="w-10 h-10 rounded-xl bg-charcoal-elevated hover:bg-gold-main/20 text-gold-light border border-gold-main/30 flex items-center justify-center transition cursor-pointer"
+                  >
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                  <a
+                    href="tel:01096632259"
+                    title="اتصال مباشر"
+                    class="w-10 h-10 rounded-xl bg-gold-main text-charcoal-deep hover:bg-gold-light flex items-center justify-center font-bold transition"
+                  >
+                    <i class="fa-solid fa-phone"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map Location Link -->
+          <div class="mt-4 pt-4 border-t border-gold-main/20">
+            <a
+              href="https://maps.app.goo.gl/KfoMwPwt4n5wvkxh7?g_st=ac"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="action-item flex items-center justify-between bg-charcoal-deep border border-gold-main/35 rounded-2xl p-3.5"
+            >
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-roseCasual-main/20 text-roseCasual-soft border border-roseCasual-main/40 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-location-dot"></i>
+                </span>
+                <div>
+                  <span class="block text-sm font-extrabold text-white">موقع</span>
+                  <span class="block text-xs text-stone-400">فتح الموقع على خرائط جوجل</span>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-left-from-square text-gold-light text-sm"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Direct WhatsApp Links -->
+        <div class="brand-surface rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center gap-3 pb-3 mb-4 border-b border-gold-main/20">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl border border-emerald-500/30">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div>
+              <h2 class="text-lg font-extrabold text-white">روابط واتساب المباشرة</h2>
+              <p class="text-xs text-stone-400">تواصل فوري واستفسارات وجروبات</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <a
+              href="https://wa.me/201050289969"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="action-item flex items-center justify-between bg-charcoal-deep/85 border border-gold-main/25 rounded-2xl p-3"
+            >
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-emerald-600/25 text-emerald-400 flex items-center justify-center">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                </span>
+                <span class="font-bold text-sm text-white">تواصل مباشر</span>
+              </div>
+              <i class="fa-solid fa-chevron-left text-xs text-gold-light"></i>
+            </a>
+
+            <a
+              href="https://wa.me/201050289969?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A3%D9%8A%20%D8%B9%D8%B1%D8%B6"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="action-item flex items-center justify-between bg-charcoal-deep/85 border border-gold-main/25 rounded-2xl p-3"
+            >
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-roseCasual-main/20 text-roseCasual-soft flex items-center justify-center">
+                  <i class="fa-solid fa-tags text-sm"></i>
+                </span>
+                <span class="font-bold text-sm text-white">استفسار عن أي عرض</span>
+              </div>
+              <i class="fa-solid fa-chevron-left text-xs text-gold-light"></i>
+            </a>
+
+            <a
+              href="https://chat.whatsapp.com/GORfdUQlNyEGb4HmASPb8D?s=sw&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="action-item flex items-center justify-between bg-charcoal-deep/85 border border-gold-main/25 rounded-2xl p-3"
+            >
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-gold-main/15 text-gold-light flex items-center justify-center">
+                  <i class="fa-solid fa-users text-sm"></i>
+                </span>
+                <span class="font-bold text-sm text-white">لينك الواتس 1</span>
+              </div>
+              <i class="fa-solid fa-chevron-left text-xs text-gold-light"></i>
+            </a>
+
+            <a
+              href="https://chat.whatsapp.com/KYJGbREmJp9FKiN0rnpJye?s=sh&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="action-item flex items-center justify-between bg-charcoal-deep/85 border border-gold-main/25 rounded-2xl p-3"
+            >
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-gold-main/15 text-gold-light flex items-center justify-center">
+                  <i class="fa-solid fa-users text-sm"></i>
+                </span>
+                <span class="font-bold text-sm text-white">لينك الواتس 2</span>
+              </div>
+              <i class="fa-solid fa-chevron-left text-xs text-gold-light"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Facebook & TikTok Links -->
+      <div class="brand-surface rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center gap-3 pb-3 mb-4 border-b border-gold-main/20">
+          <div class="w-10 h-10 rounded-2xl bg-roseCasual-main/15 text-roseCasual-main flex items-center justify-center text-lg border border-roseCasual-main/30">
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold text-white">روابط فيسبوك وتيك توك</h2>
+            <p class="text-xs text-stone-400">تابع جديد الكاجوال والطرح والبديهات</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <a
+            href="https://www.facebook.com/BadrGroupFoundation/?locale=ar_AR"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-item flex items-center gap-3 bg-charcoal-deep/90 border border-gold-main/25 rounded-2xl p-3.5"
+          >
+            <span class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-brands fa-facebook-f"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-bold text-blue-400">فيسبوك</span>
+              <span class="block text-sm font-extrabold text-white truncate">الصفحة الرسمية</span>
+            </div>
+          </a>
+
+          <a
+            href="https://www.facebook.com/BadrGroupFoundation2/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-item flex items-center gap-3 bg-charcoal-deep/90 border border-gold-main/25 rounded-2xl p-3.5"
+          >
+            <span class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-brands fa-facebook"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-bold text-blue-400">فيسبوك</span>
+              <span class="block text-sm font-extrabold text-white truncate">صفحة فرع براند</span>
+            </div>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@moolbadr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-item flex items-center gap-3 bg-charcoal-deep/90 border border-gold-main/25 rounded-2xl p-3.5"
+          >
+            <span class="w-10 h-10 rounded-xl bg-roseCasual-main/20 text-roseCasual-soft flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-brands fa-tiktok"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-bold text-roseCasual-main">تيك توك</span>
+              <span dir="ltr" class="block text-sm font-extrabold text-white truncate">@moolbadr</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= 3. CLEAN ARTISTIC CARDS: CASUAL, SCARVES, BODY & BRANCHES ================= -->
+    <section id="collections-section" class="max-w-4xl mx-auto">
+      <div class="text-center mb-6">
+        <h2 class="text-xl sm:text-2xl font-black gold-text mb-1">
+          تشكيلاتنا وفروعنا
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-400">
+          ملابس كاجوال حريمي و طرحه وبدى في فروع مول بدر • براند • بدر • بنات وبس 1
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Card 1: Casual Women's Wear -->
+        <div class="brand-surface rounded-3xl p-5 flex flex-col justify-between border border-roseCasual-main/35">
+          <div>
+            <div class="h-32 rounded-2xl bg-gradient-to-br from-roseCasual-plum/70 via-charcoal-elevated to-gold-dark/25 border border-roseCasual-main/30 flex flex-col items-center justify-center mb-4">
+              <i class="fa-solid fa-shirt text-3xl text-roseCasual-soft mb-1.5"></i>
+              <span class="text-xs font-extrabold text-gold-light">إطلالات يومية عصرية</span>
+            </div>
+            <h3 class="text-base font-black text-white mb-1">ملابس كاجوال حريمي</h3>
+            <p class="text-xs text-stone-400 leading-relaxed mb-4">
+              تنسيقات مريحة وأنيقة تناسب الخروجات اليومية والعمل بألوان وخامات مختارة بعناية.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/201050289969?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BADR%20GROUP%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D9%83%D8%A7%D8%AC%D9%88%D8%A7%D9%84%20%D8%AD%D8%B1%D9%8A%D9%85%D9%8A"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-l from-gold-light via-gold-main to-gold-dark text-charcoal-deep font-black text-xs text-center hover:brightness-105 transition"
+          >
+            طلب واستفسار واتساب
+          </a>
+        </div>
+
+        <!-- Card 2: Tarha / Scarves -->
+        <div class="brand-surface rounded-3xl p-5 flex flex-col justify-between border border-gold-main/35">
+          <div>
+            <div class="h-32 rounded-2xl bg-gradient-to-br from-gold-main/25 via-charcoal-elevated to-roseCasual-plum/50 border border-gold-main/30 flex flex-col items-center justify-center mb-4">
+              <i class="fa-solid fa-feather-pointed text-3xl text-gold-light mb-1.5"></i>
+              <span class="text-xs font-extrabold text-roseCasual-soft">خامات انسيابية وألوان متنوعة</span>
+            </div>
+            <h3 class="text-base font-black text-white mb-1">طرح حريمي</h3>
+            <p class="text-xs text-stone-400 leading-relaxed mb-4">
+              تشكيلة مميزة من الطرح العملية والراقية لتكمل إطلالتك الكاجوال بكل سهولة وأناقة.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/201050289969?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BADR%20GROUP%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B7%D8%B1%D8%AD"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-l from-gold-light via-gold-main to-gold-dark text-charcoal-deep font-black text-xs text-center hover:brightness-105 transition"
+          >
+            طلب واستفسار واتساب
+          </a>
+        </div>
+
+        <!-- Card 3: Body / Tops -->
+        <div class="brand-surface rounded-3xl p-5 flex flex-col justify-between border border-roseCasual-main/35">
+          <div>
+            <div class="h-32 rounded-2xl bg-gradient-to-br from-roseCasual-main/25 via-charcoal-elevated to-gold-main/20 border border-roseCasual-main/30 flex flex-col items-center justify-center mb-4">
+              <i class="fa-solid fa-gem text-3xl text-roseCasual-soft mb-1.5"></i>
+              <span class="text-xs font-extrabold text-gold-light">قصات مريحة ومناسبة للتنسيق</span>
+            </div>
+            <h3 class="text-base font-black text-white mb-1">بدى حريمي</h3>
+            <p class="text-xs text-stone-400 leading-relaxed mb-4">
+              بديهات ناعمة وعملية مثالية للتنسيق تحت الكارديجان والبليزر والجاكيت الكاجوال.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/201050289969?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BADR%20GROUP%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%AF%D9%89"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-l from-gold-light via-gold-main to-gold-dark text-charcoal-deep font-black text-xs text-center hover:brightness-105 transition"
+          >
+            طلب واستفسار واتساب
+          </a>
+        </div>
+
+        <!-- Card 4: Mool Badr & Badr -->
+        <div class="brand-surface rounded-3xl p-5 flex flex-col justify-between border border-gold-main/35">
+          <div>
+            <div class="h-28 rounded-2xl bg-charcoal-deep border border-gold-main/25 flex flex-col items-center justify-center mb-4">
+              <i class="fa-solid fa-store text-2xl text-gold-main mb-1"></i>
+              <span class="text-xs font-extrabold text-gold-light">مول بدر • بدر</span>
+            </div>
+            <h3 class="text-base font-black text-white mb-1">فرعا مول بدر وبدر</h3>
+            <p class="text-xs text-stone-400 leading-relaxed mb-4">
+              تشكيلات متكاملة ومتابعة مستمرة للعروض والمنتجات الجديدة للعملاء.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/201050289969?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BADR%20GROUP%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%B1%D8%B9%D9%8A%20%D9%85%D9%88%D9%84%20%D8%A8%D8%AF%D8%B1%20%D9%88%D8%A8%D8%AF%D8%B1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-xl bg-charcoal-elevated hover:bg-gold-main/20 text-gold-light border border-gold-main/40 font-extrabold text-xs text-center transition"
+          >
+            تواصل مع المبيعات
+          </a>
+        </div>
+
+        <!-- Card 5: Brand -->
+        <div class="brand-surface rounded-3xl p-5 flex flex-col justify-between border border-roseCasual-main/35">
+          <div>
+            <div class="h-28 rounded-2xl bg-charcoal-deep border border-roseCasual-main/25 flex flex-col items-center justify-center mb-4">
+              <i class="fa-solid fa-crown text-2xl text-roseCasual-main mb-1"></i>
+              <span class="text-xs font-extrabold text-roseCasual-soft">براند</span>
+            </div>
+            <h3 class="text-base font-black text-white mb-1">فرع براند</h3>
+            <p class="text-xs text-stone-400 leading-relaxed mb-4">
+              اختيارات مميزة بلمسات عصرية أنيقة مع إمكانية متابعة صفحة فرع براند على فيسبوك.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/201050289969?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BADR%20GROUP%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%B1%D8%B9%20%D8%A8%D8%B1%D8%A7%D9%86%D8%AF"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-xl bg-charcoal-elevated hover:bg-roseCasual-main/20 text-roseCasual-soft border border-roseCasual-main/40 font-extrabold text-xs text-center transition"
+          >
+            استفسار عن فرع براند
+          </a>
+        </div>
+
+        <!-- Card 6: Banat W Bas 1 -->
+        <div class="brand-surface rounded-3xl p-5 flex flex-col justify-between border border-gold-main/35">
+          <div>
+            <div class="h-28 rounded-2xl bg-charcoal-deep border border-gold-main/25 flex flex-col items-center justify-center mb-4">
+              <i class="fa-solid fa-heart text-2xl text-roseCasual-soft mb-1"></i>
+              <span class="text-xs font-extrabold text-gold-light">بنات وبس 1</span>
+            </div>
+            <h3 class="text-base font-black text-white mb-1">فرع بنات وبس 1</h3>
+            <p class="text-xs text-stone-400 leading-relaxed mb-4">
+              تشكيلة شبابية كاجوال متجددة تناسب كل الأذواق مع استفسار فوري عبر واتساب.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/201050289969?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BADR%20GROUP%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D8%B1%D8%B9%20%D8%A8%D9%86%D8%A7%D8%AA%20%D9%88%D8%A8%D8%B3%201"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-xl bg-charcoal-elevated hover:bg-gold-main/20 text-gold-light border border-gold-main/40 font-extrabold text-xs text-center transition"
+          >
+            استفسار عن بنات وبس 1
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-6 border-t border-gold-main/20 text-center">
+      <p class="font-cinzel font-extrabold text-lg gold-text tracking-wider">BADR GROUP</p>
+      <p class="text-xs text-stone-400 mt-1">
+        ملابس كاجوال حريمي و طرحه وبدى • مول بدر • براند • بدر • بنات وبس 1
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    let toastTimeout;
+
+    // Copy numbers/values using execCommand fallback safe for iframes
+    function copyTextValue(value, label) {
+      const tempField = document.createElement('textarea');
+      tempField.value = value;
+      tempField.setAttribute('readonly', '');
+      tempField.style.position = 'absolute';
+      tempField.style.left = '-9999px';
+      document.body.appendChild(tempField);
+      tempField.select();
+
+      try {
+        document.execCommand('copy');
+        showToastNotice(`تم نسخ ${label}: ${value}`);
+      } catch (err) {
+        showToastNotice(`الرقم: ${value}`);
+      }
+
+      document.body.removeChild(tempField);
+    }
+
+    function showToastNotice(message) {
+      const notice = document.getElementById('toastNotice');
+      const textEl = document.getElementById('toastText');
+      textEl.textContent = message;
+
+      notice.classList.remove('opacity-0', 'translate-y-4');
+      notice.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        notice.classList.remove('opacity-100', 'translate-y-0');
+        notice.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    // 8 Women's Casual, Body & Scarf Lookbook Definitions
+    const casualLooks = [
+      {
+        id: 'look-1',
+        title: 'طقم كاجوال بيج وطرحة كريمي',
+        category: 'كاجوال + طرحة',
+        branch: 'مول بدر',
+        palette: 'بيج دافئ وعاجي',
+        coatColor: '#D6B88C',
+        innerColor: '#F7EFE2',
+        pantsColor: '#C4A274',
+        scarfColor: '#EFE2CC',
+        accentColor: '#D4AF37'
+      },
+      {
+        id: 'look-2',
+        title: 'بليزر زيتي وبادي أبيض كاجوال',
+        category: 'بليزر + بدى',
+        branch: 'براند',
+        palette: 'زيتي عصري وأبيض',
+        coatColor: '#556648',
+        innerColor: '#FAF7F2',
+        pantsColor: '#24221E',
+        scarfColor: '#6E805E',
+        accentColor: '#E89BB0'
+      },
+      {
+        id: 'look-3',
+        title: 'بدى وردي ناعم وطرحة شيفون',
+        category: 'بدى + طرحة',
+        branch: 'بنات وبس 1',
+        palette: 'وردي كاجوال ناعم',
+        coatColor: '#E89BB0',
+        innerColor: '#F9D8E0',
+        pantsColor: '#2A2527',
+        scarfColor: '#F3C1CE',
+        accentColor: '#F3D999'
+      },
+      {
+        id: 'look-4',
+        title: 'إطلالة كحلي أنيقة وطرحة ذهبية',
+        category: 'كاجوال + طرحة',
+        branch: 'بدر',
+        palette: 'كحلي ملكي وذهبي',
+        coatColor: '#23324D',
+        innerColor: '#F5EFE6',
+        pantsColor: '#1B2538',
+        scarfColor: '#D4AF37',
+        accentColor: '#F3D999'
+      },
+      {
+        id: 'look-5',
+        title: 'كارديجان جملي وبدى أسود كاجوال',
+        category: 'كاجوال + بدى',
+        branch: 'مول بدر',
+        palette: 'جملي فخم وأسود',
+        coatColor: '#B87A4B',
+        innerColor: '#1C1A18',
+        pantsColor: '#23201C',
+        scarfColor: '#C88D5E',
+        accentColor: '#D4AF37'
+      },
+      {
+        id: 'look-6',
+        title: 'بدى موف وطرحة لافندر كاجوال',
+        category: 'بدى + طرحة',
+        branch: 'بنات وبس 1',
+        palette: 'موف هادئ ووردي',
+        coatColor: '#8A5A78',
+        innerColor: '#E6CFE0',
+        pantsColor: '#231F24',
+        scarfColor: '#CFA8C6',
+        accentColor: '#E89BB0'
+      },
+      {
+        id: 'look-7',
+        title: 'طقم كاجوال أوف وايت وطرحة رملية',
+        category: 'كاجوال + طرحة',
+        branch: 'براند',
+        palette: 'أوف وايت ورملي',
+        coatColor: '#E8DEC8',
+        innerColor: '#FBF8F1',
+        pantsColor: '#C8B89A',
+        scarfColor: '#D6C4A5',
+        accentColor: '#D4AF37'
+      },
+      {
+        id: 'look-8',
+        title: 'بدى أسود ووشاح وردي ذهبي',
+        category: 'بدى + طرحة',
+        branch: 'بدر',
+        palette: 'أسود ووردي وذهبي',
+        coatColor: '#262320',
+        innerColor: '#181614',
+        pantsColor: '#1D1A17',
+        scarfColor: '#E89BB0',
+        accentColor: '#D4AF37'
+      }
+    ];
+
+    let activeUploadLookId = null;
+
+    // Build an artistic high-craft SVG casual outfit illustration for each card
+    function buildLookSvgMarkup(look) {
+      return `
+        <svg viewBox="0 0 260 320" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${look.title}">
+          <defs>
+            <radialGradient id="bgGlow-${look.id}" cx="50%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="${look.accentColor}" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#141210" stop-opacity="0.95" />
+            </radialGradient>
+            <linearGradient id="coatGrad-${look.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${look.coatColor}" />
+              <stop offset="100%" stop-color="#1E1B18" stop-stop-opacity="0.82" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background & Arch Frame -->
+          <rect width="260" height="320" fill="url(#bgGlow-${look.id})" />
+          <path d="M36 296V112C36 65.608 73.608 28 120 28H140C186.392 28 224 65.608 224 112V296" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="5 4" />
+
+          <!-- Subtle Sparkle Accents -->
+          <path d="M56 68L59 75L66 78L59 81L56 88L53 81L46 78L53 75L56 68Z" fill="#F3D999" opacity="0.8" />
+          <circle cx="204" cy="74" r="3.5" fill="#E89BB0" opacity="0.85" />
+
+          <!-- Flowing Scarf / Tarha -->
+          <path d="M98 76C106 54 154 54 162 76C172 102 174 138 164 166C152 172 108 172 96 166C86 138 88 102 98 76Z" fill="${look.scarfColor}" stroke="#F3D999" stroke-opacity="0.45" stroke-width="1.5" />
+          <path d="M138 148C144 176 146 202 138 224" stroke="${look.scarfColor}" stroke-width="12" stroke-linecap="round" opacity="0.9" />
+
+          <!-- Face & Soft Portrait Silhouette -->
+          <ellipse cx="130" cy="102" rx="22" ry="26" fill="#E9C2A6" />
+          <circle cx="122" cy="100" r="2.2" fill="#2A1E1A" />
+          <circle cx="138" cy="100" r="2.2" fill="#2A1E1A" />
+          <path d="M124 111C127.5 114.5 132.5 114.5 136 111" stroke="#8C4A54" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Inner Body / Top -->
+          <path d="M96 142L130 132L164 142L156 214H104L96 142Z" fill="${look.innerColor}" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="1.2" />
+
+          <!-- Casual Outerwear / Blazer / Cardigan -->
+          <path d="M96 142L74 162L66 220H92L102 176L106 218H126L122 150L96 142Z" fill="${look.coatColor}" stroke="#F3D999" stroke-opacity="0.35" stroke-width="1.2" />
+          <path d="M164 142L186 162L194 220H168L158 176L154 218H134L138 150L164 142Z" fill="${look.coatColor}" stroke="#F3D999" stroke-opacity="0.35" stroke-width="1.2" />
+
+          <!-- Casual Trousers -->
+          <path d="M104 214H128L124 294H102L104 214Z" fill="${look.pantsColor}" />
+          <path d="M132 214H156L158 294H136L132 214Z" fill="${look.pantsColor}" />
+
+          <!-- Small Gold Handbag Accent -->
+          <rect x="172" y="218" width="26" height="20" rx="5" fill="#181512" stroke="#D4AF37" stroke-width="1.6" />
+          <path d="M178 218V212C178 208.686 180.686 206 184 206H186C189.314 206 192 208.686 192 212V218" stroke="#D4AF37" stroke-width="1.5" />
+        </svg>
+      `;
+    }
+
+    function getSavedCustomImage(lookId) {
+      try {
+        return localStorage.getItem(`badr_look_img_${lookId}`) || null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function saveCustomImage(lookId, dataUrl) {
+      try {
+        localStorage.setItem(`badr_look_img_${lookId}`, dataUrl);
+      } catch (err) {
+        showToastNotice('تعذر حفظ الصورة محلياً، تم عرضها مؤقتاً');
+      }
+    }
+
+    function resetAllCustomLooks() {
+      try {
+        casualLooks.forEach((look) => localStorage.removeItem(`badr_look_img_${look.id}`));
+      } catch (err) {}
+      renderCasualLookbook();
+      showToastNotice('تمت استعادة جميع الصور الافتراضية');
+    }
+
+    function renderLookVisualHtml(look) {
+      const customImg = getSavedCustomImage(look.id);
+      if (customImg) {
+        return `<img src="${customImg}" alt="${look.title}" class="w-full h-full object-cover object-top" />`;
+      }
+      return buildLookSvgMarkup(look);
+    }
+
+    function renderCasualLookbook() {
+      const grid = document.getElementById('casualLookbookGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      casualLooks.forEach((look) => {
+        const waMessage = encodeURIComponent(
+          `مرحباً BADR GROUP، أستفسر عن "${look.title}" (${look.category}) - فرع ${look.branch}`
+        );
+        const waUrl = `https://wa.me/201050289969?text=${waMessage}`;
+
+        const card = document.createElement('article');
+        card.className = 'look-card rounded-3xl overflow-hidden flex flex-col justify-between';
+
+        card.innerHTML = `
+          <div>
+            <div
+              onclick="openLightbox('${look.id}')"
+              title="اضغطي للمعاينة المكبرة"
+              class="look-artwork-frame relative h-64 w-full overflow-hidden cursor-pointer group border-b border-gold-main/20"
+            >
+              ${renderLookVisualHtml(look)}
+              <span class="absolute top-3 right-3 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-charcoal-deep/85 text-gold-light border border-gold-main/40">
+                ${look.branch}
+              </span>
+              <span class="absolute bottom-3 left-3 opacity-90 group-hover:opacity-100 text-[11px] font-bold px-2.5 py-1 rounded-full bg-charcoal-deep/85 text-roseCasual-soft border border-roseCasual-main/40 flex items-center gap-1">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                <span>معاينة</span>
+              </span>
+            </div>
+
+            <div class="p-4">
+              <span class="block text-[11px] font-extrabold text-roseCasual-soft mb-1">${look.category} • ${look.palette}</span>
+              <h3 class="text-sm font-black text-white leading-snug mb-3">${look.title}</h3>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 flex items-center gap-2">
+            <a
+              href="${waUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-l from-gold-light via-gold-main to-gold-dark text-charcoal-deep font-black text-xs text-center hover:brightness-105 transition flex items-center justify-center gap-1.5"
+            >
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>اطلبي الآن</span>
+            </a>
+            <button
+              type="button"
+              onclick="triggerLookImageUpload('${look.id}')"
+              title="استبدال الصورة من جهازك"
+              class="w-9 h-9 rounded-xl bg-charcoal-elevated hover:bg-gold-main/20 text-gold-light border border-gold-main/35 flex items-center justify-center transition cursor-pointer flex-shrink-0"
+            >
+              <i class="fa-solid fa-camera text-xs"></i>
+            </button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function triggerLookImageUpload(lookId) {
+      activeUploadLookId = lookId;
+      const fileInput = document.getElementById('customLookFileInput');
+      if (fileInput) {
+        fileInput.value = '';
+        fileInput.click();
+      }
+    }
+
+    function handleCustomLookUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !activeUploadLookId) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        saveCustomImage(activeUploadLookId, e.target.result);
+        renderCasualLookbook();
+        if (!document.getElementById('lookLightbox').classList.contains('hidden')) {
+          openLightbox(activeUploadLookId);
+        }
+        showToastNotice('تم تحديث صورة الإطلالة بنجاح');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openLightbox(lookId) {
+      const look = casualLooks.find((item) => item.id === lookId);
+      if (!look) return;
+
+      const modal = document.getElementById('lookLightbox');
+      const waMessage = encodeURIComponent(
+        `مرحباً BADR GROUP، أرغب في طلب "${look.title}" (${look.category}) من فرع ${look.branch}`
+      );
+
+      document.getElementById('lightboxBranchBadge').textContent = `فرع ${look.branch}`;
+      document.getElementById('lightboxTitle').textContent = look.title;
+      document.getElementById('lightboxSubtitle').textContent = `${look.category} • ${look.palette}`;
+      document.getElementById('lightboxVisualContainer').innerHTML = renderLookVisualHtml(look);
+      document.getElementById('lightboxWhatsappLink').href = `https://wa.me/201050289969?text=${waMessage}`;
+      document.getElementById('lightboxReplaceBtn').onclick = () => triggerLookImageUpload(look.id);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lookLightbox');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+
+    function closeLightboxOnBackdrop(event) {
+      if (event.target.id === 'lookLightbox') {
+        closeLightbox();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCasualLookbook();
+    });
+  </script>
+</body>
+</html>
